@@ -1,0 +1,99 @@
+HELP - Tips and Recommended Running Order
+
+Recommended running order for normal use
+
+1. Ollama > Test Ollama
+   Confirms that Ollama is reachable and that your selected model is installed.
+
+2. File > Save Settings
+   Saves the output folder, model name, chunk settings, theme, and download settings.
+
+3. Tools > Test Chapter Discovery
+   Confirms the table of contents is readable and reports how many chapter links were found.
+
+4. Tools > Download All Missing Chapters
+   Downloads and cleans the Chinese chapters first. This does not use Ollama. Use this before long translation runs.
+
+5. Tools > Preview Cleaned Chapter
+   Check the first/middle/end preview. The preview should contain only chapter text, not ads, menus, or unrelated site text.
+
+6. Tools > Translate Saved Chapters
+   Translates from local raw_chapters files through Ollama and saves final .txt files to your selected output folder.
+
+Alternative one-click order
+
+Use Tools > Start Automation when you want the program to download missing raw chapters and then translate them in one run. The safer/manual order is still Download All Missing Chapters first, then Translate Saved Chapters.
+
+Best settings for completeness
+
+- Max source characters per chunk: 1800-2200
+- Retry chunk size if output is incomplete: 800-1000
+- Minimum translation/source length ratio: 0.45
+- Max retries for short output: 1 or 2
+- Proofread mode: fast
+
+If translations are being cut off
+
+Lower Max source characters per chunk to 1500 and Retry chunk size to 700. This is slower, but more reliable with local models.
+
+If translation is too slow
+
+- Keep Proofread mode on fast instead of full.
+- Do not enable full proofreading unless quality is more important than speed.
+- Keep request delay at 0 unless Ollama becomes unstable.
+- Use a smaller Ollama model for speed, such as qwen2.5:7b, if 14b is too slow on your hardware.
+
+If non-chapter text appears in the translation
+
+Run Preview Cleaned Chapter before translating. If the preview still includes menu text, ads, or unrelated site text, stop and report the preview text. The extractor rules need to be adjusted before running all chapters.
+
+About saved folders
+
+- raw_chapters contains cleaned Chinese source chapters.
+- draft_translations contains cached draft chunks for resuming.
+- final_translations, or your chosen output folder, contains the finished English .txt files.
+- qa_reports contains warnings for suspicious translations.
+- state.json tracks completed work.
+
+When to use Reset Progress
+
+Use Reset Progress after a bad/incomplete run. It backs up state.json so chapters can be translated again. It does not delete your existing final .txt files.
+
+Ollama model folder reminder
+
+Set the Ollama model folder before pulling a new model. After changing the model folder, quit Ollama from the Windows tray and reopen it before pulling/installing models.
+
+Installer/general-user notes
+
+The installer/general release leaves the table-of-contents URL empty. Enter the table-of-contents URL for the story you want to translate before using Test Chapter Discovery.
+
+The default prompt is generic Chinese-to-English translation. Use File > Open Prompt File to edit the prompt and add any fixed names/terms you want preserved.
+
+For a new story, recommended order:
+1. Enter the table-of-contents URL.
+2. Use File > Open Prompt File and customize the prompt/term list.
+3. Choose the translation output folder.
+4. Use Ollama > Test Ollama.
+5. Use Tools > Test Chapter Discovery.
+6. Use Tools > Download All Missing Chapters.
+7. Use Tools > Preview Cleaned Chapter.
+8. Use Tools > Translate Saved Chapters.
+
+Quality Features
+----------------
+The app includes quality presets: fast, balanced, high_quality, and maximum_quality. Choose a preset in Options > Translation Options, click Apply Preset, then Save Settings.
+
+The glossary file is user-selectable. The recommended glossary CSV format is source,target,note. Put the original Chinese term in source and the exact English term in target. The app injects only relevant glossary terms into each chunk and can warn when required glossary targets are missing.
+
+Proofread mode can be set to off, fast, or full. Full mode runs a second source-vs-draft proofreading pass for every chunk.
+
+Completeness QA warnings and glossary/name consistency QA warnings can both be turned off in Options.
+
+
+Output log resizing
+-------------------
+The main screen has Output Log controls for Text +, Text -, Taller, Shorter, and Clear. You can also change log display settings under Settings > All Settings... > Log Display. The chosen log font size and log height are saved in config.yaml.
+
+Stopping chapter downloads
+--------------------------
+When using Download All Missing Chapters, click Stop After Current Step to stop safely. The program finishes the current chapter download/clean step, saves progress, and then stops. Run Download All Missing Chapters again later to resume missing chapters.
